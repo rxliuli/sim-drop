@@ -166,8 +166,9 @@ Implementation notes:
 
 ## Release
 
-CI (`.github/workflows/release.yml`) runs when `MARKETING_VERSION` in `project.yml`
-changes on `main`. It generates the project with XcodeGen, then uses
+CI (`.github/workflows/release.yml`) runs when `MARKETING_VERSION` in
+`SimDrop.xcodeproj/project.xcproj` changes on `main`. It builds on the `xcode-27` runner
+(required for Xcode's JSON project format) and uses
 [`rxliuli/apple-release/dmg`](https://github.com/rxliuli/apple-release) to archive, sign
 with Developer ID, build the DMG, notarize, staple, and publish a GitHub Release. The
 `release-macOS` environment needs these secrets: `APPLE_CERTIFICATE_DEVELOPERID_BASE64`,
@@ -180,10 +181,10 @@ No provisioning profile is involved. The app group is Team-ID-prefixed
 
 ## Build
 
-Requires [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requires Xcode 27.2 or later (`SimDrop.xcodeproj` uses Xcode's JSON `project.xcproj`
+format).
 
 ```sh
-xcodegen generate
 xcodebuild -project SimDrop.xcodeproj -scheme SimDrop -derivedDataPath build \
   -allowProvisioningUpdates build
 # restart the extension and helper so they pick up the new build
